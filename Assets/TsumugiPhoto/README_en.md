@@ -88,13 +88,16 @@ Tested on Unity 2022.3.22f1 (Windows 11):
 - With simple shapes: every background, all four lighting presets, saving and recalling camera positions, PNG export, transparency, Undo and removing the studio, in both Linear and Gamma color space
 - The Game view and the PNG match, apart from edge smoothing
 - With one publicly distributed lilToon 2.4.1 avatar: full-body, bust-up and face photos, transparency, and shooting in Play mode. All three slots kept the same framing when the avatar was scaled to 0.7x and 1.3x. This avatar has the Shadow setting turned off
+- In a project with the VRChat SDK (Avatars) 3.10.7 and lilToon 1.10.3: importing without errors or warnings, and exporting full-body and bust-up PNGs of the same avatar from the height-fitted positions
 - With spheres that have the lilToon Shadow setting turned on: the shading changes with each of the four presets
 - Importing over an old version: tested with a mock old version containing a file that was later removed. Importing over it left the old file and caused an error; deleting the folder first fixed it. The scene, photos and saved camera positions did not change
 - Installed together with IroKae v0.4 and Tsumugi Coordinate (つむぎコーデ帳) v0.1 in one project without errors
 
 Not tested yet:
 - macOS and Windows 10
-- Projects with the VRChat SDK or Modular Avatar, and uploading to VRChat with the studio still in the scene
+- Other features in a project with the VRChat SDK (face close-up, transparency, switching the lighting, removing the studio, and so on)
+- Projects with Modular Avatar
+- Uploading to VRChat with the studio still in the scene
 - Avatars with the lilToon Shadow setting turned on, and avatars using other shaders such as Poiyomi
 - Fitting the camera to other avatars with different proportions (the automated tests use a simple humanoid made of bones)
 - Scenes with baked lighting (light probes may still affect photos)
