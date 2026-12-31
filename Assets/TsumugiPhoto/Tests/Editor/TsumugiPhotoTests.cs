@@ -331,6 +331,45 @@ namespace TsumugiPhoto.Tests
         }
 
         [Test]
+        public void ライトと環境光を足した明るさはどの種類も白く飛ばない範囲()
+        {
+            // 光の向きを見ずに足すだけのシェーダー（Quest 用の Toon Lit など）での明るさ。Linear のプロジェクトでの値
+            foreach (var p in TsumugiPhotoLightPreset.All)
+                Assert.LessOrEqual(Mathf.GammaToLinearSpace(p.Intensity) + Mathf.GammaToLinearSpace(p.Ambient), 1.05f, p.Label);
+        }
+
+        [Test]
+        public void ベイクしたライトプローブの色は写真に残らず元の設定も変わらない()
+        {
+            // 赤い光をベイクしたプローブ。目印のまわりを囲んでいる
+            var probes = AssetDatabase.FindAssets("TsumugiPhotoTestProbes")
+                .Select(g => AssetDatabase.LoadAssetAtPath<LightProbes>(AssetDatabase.GUIDToAssetPath(g))).First(p => p != null);
+            Ball();
+            var studio = TsumugiPhotoStudio.Create();
+            var plain = Shot(studio);
+            var other = new GameObject("other").AddComponent<Camera>();
+            other.CopyFrom(studio.Camera);
+            var before = LightmapSettings.lightProbes;
+            try
+            {
+                LightmapSettings.lightProbes = probes;
+                Assert.LessOrEqual(MaxDiff(plain, Shot(studio)), 1);
+                Shot(studio, true);
+                Assert.AreSame(probes, LightmapSettings.lightProbes);
+
+                // このプローブが効くことの確認。撮影用ではないカメラでは、球が赤く写る
+                var t = TsumugiPhotoCapture.Render(other, W, H, false);
+                var c = Center(t.GetPixels32());
+                Object.DestroyImmediate(t);
+                Assert.Greater(c.r, c.g + 50);
+            }
+            finally
+            {
+                LightmapSettings.lightProbes = before;
+            }
+        }
+
+        [Test]
         public void ほかのカメラの写りはスタジオがあっても変わらない()
         {
             Ball();

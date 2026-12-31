@@ -58,16 +58,16 @@ Move `TsumugiPhoto_Studio` in the Hierarchy to the avatar. The camera and light 
 ## Effect on your scene
 - Everything is created under `TsumugiPhoto_Studio`. Objects already in your scene are not changed
 - Do not rename `TsumugiPhoto_Studio` or the objects under it. The window can no longer control them if you do
-- Only the studio light affects photos. Scene lights (including lights attached to the avatar), ambient light and fog are switched off only while the studio camera draws, and are restored right away
+- Only the studio light affects photos. Scene lights (including lights attached to the avatar), ambient light, fog and baked light probes are switched off only while the studio camera draws, and are restored right away
 - While the studio exists, the Game view shows the studio camera. It goes back to normal when you remove the studio
 - 「撮影用オブジェクトをまとめて削除」 (Remove all studio objects) removes only studio objects. Photos and saved camera positions stay
 - Studio objects are tagged EditorOnly, so they are not included in builds. Nothing is attached to your avatar
 
 ## Notes
-- **If shadows do not change with the lighting**: lilToon materials with the Shadow setting turned off show no shading from any direction. Only the brightness changes, so the four presets look almost the same
-- Other objects in the scene (floors, other avatars) also appear in photos. Hide them while you shoot
+- **If shadows do not change with the lighting**: lilToon materials with the Shadow setting turned off show no shading from any direction. Only the brightness changes, so the four presets look almost the same. The same goes for shaders that ignore the light direction, such as Toon Lit for Quest
+- Other objects in the scene (floors, other avatars) also appear in photos. Hide them while you shoot. In scenes with baked lighting, floors and walls keep their baked light
 - In transparent photos, see-through parts such as lace can look slightly lighter or darker than in photos with a background
-- With tall hats or long ears, the tips may be cut off in the face close-up
+- With tall hats or long ears, the tips may be cut off in the face close-up. Hats much taller than the head are also cut off in the bust-up and full-body shots. In that case, set the camera from the Scene view and save the position
 - If the Game view is tall and narrow, the ends of outstretched arms may be cut off in the full-body shot
 - Back up important projects before use
 
@@ -88,19 +88,20 @@ Tested on Unity 2022.3.22f1 (Windows 11):
 - With simple shapes: every background, all four lighting presets, saving and recalling camera positions, PNG export, transparency, Undo and removing the studio, in both Linear and Gamma color space
 - The Game view and the PNG match, apart from edge smoothing
 - With one publicly distributed lilToon 2.4.1 avatar: full-body, bust-up and face photos, transparency, and shooting in Play mode. All three slots kept the same framing when the avatar was scaled to 0.7x and 1.3x. This avatar has the Shadow setting turned off
-- In a project with the VRChat SDK (Avatars) 3.10.7 and lilToon 1.10.3: importing without errors or warnings, and exporting full-body and bust-up PNGs of the same avatar from the height-fitted positions
-- With spheres that have the lilToon Shadow setting turned on: the shading changes with each of the four presets
+- In a project with the VRChat SDK (Avatars) 3.10.7 and lilToon 1.10.3: importing without errors or warnings, and using backgrounds, lighting, camera positions, transparency, Undo, removing the studio and shooting in Play mode with the same avatar. When the avatar was built with the SDK while the studio was still in the scene (without uploading), no studio objects ended up in the avatar
+- With the lilToon Shadow setting of the same avatar turned on: the shading changes with each of the four presets, and transparency works
+- With the Quest version of the same avatar (VRChat/Mobile/Toon Lit), and with its shader replaced by Poiyomi Toon 10.0.33 (default settings), both in Linear: none of the four presets blows out to white, and transparency works
+- With the robot avatar that comes with the VRChat SDK, and with the avatar above after resizing its bones (long legs with a small head, short legs with a large head): the face and body fit in all three height-fitted slots
+- In a scene with baked lighting: the color of the light probes does not stay on the avatar
 - Importing over an old version: tested with a mock old version containing a file that was later removed. Importing over it left the old file and caused an error; deleting the folder first fixed it. The scene, photos and saved camera positions did not change
 - Installed together with IroKae v0.4 and Tsumugi Coordinate (つむぎコーデ帳) v0.1 in one project without errors
 
 Not tested yet:
 - macOS and Windows 10
-- Other features in a project with the VRChat SDK (face close-up, transparency, switching the lighting, removing the studio, and so on)
 - Projects with Modular Avatar
-- Uploading to VRChat with the studio still in the scene
-- Avatars with the lilToon Shadow setting turned on, and avatars using other shaders such as Poiyomi
-- Fitting the camera to other avatars with different proportions (the automated tests use a simple humanoid made of bones)
-- Scenes with baked lighting (light probes may still affect photos)
+- Actually uploading to VRChat with the studio still in the scene
+- lilToon avatars that come with the Shadow setting turned on, avatars made for Poiyomi, and avatars using shaders not listed above
+- Fitting the camera to other publicly distributed avatars
 
 ## Terms of use
 - Free for individuals and companies, including commercial use such as product photos and commissioned shoots
