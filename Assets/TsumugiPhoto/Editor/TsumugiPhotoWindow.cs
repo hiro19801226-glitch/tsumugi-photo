@@ -176,17 +176,18 @@ namespace TsumugiPhoto
                 bool saved = _slots.IsSaved(id);
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    using (new EditorGUI.DisabledScope(_slots.Get(id) == null))
+                    using (new EditorGUI.DisabledScope(!_slots.CanRecall(id)))
                         if (GUILayout.Button(label, GUILayout.Width(110)))
                         {
                             _slots.Recall(_studio, id);
                             ShowChange();
                         }
-                    EditorGUILayout.LabelField(saved ? "保存した位置" : _slots.Get(id) != null ? "初期値" : "空き", EditorStyles.miniLabel, GUILayout.MinWidth(40));
+                    EditorGUILayout.LabelField(saved ? "保存した位置" : _slots.CanRecall(id) ? "身長に合わせる" : "空き", EditorStyles.miniLabel, GUILayout.MinWidth(40));
                     if (GUILayout.Button("今の位置を保存", GUILayout.Width(110))) StoreSlot(id, label, saved);
                 }
             }
 
+            EditorGUILayout.LabelField("「身長に合わせる」は、目印の上のアバターに合わせた位置です。", EditorStyles.wordWrappedMiniLabel);
             var view = SceneView.lastActiveSceneView;
             using (new EditorGUI.DisabledScope(view == null))
                 if (GUILayout.Button("カメラをSceneビューの視点に合わせる"))

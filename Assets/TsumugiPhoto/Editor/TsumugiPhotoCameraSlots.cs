@@ -28,7 +28,7 @@ namespace TsumugiPhoto
         public const string FullBody = "full", BustUp = "bust", Face = "face";
         public const float DefaultFieldOfView = 30;
 
-        /// <summary>画面に並べる順。最初の3つは、保存していなくても初期値で使える。</summary>
+        /// <summary>画面に並べる順。最初の3つは、保存していなくても使える。</summary>
         public static readonly (string id, string label)[] All =
         {
             (FullBody, "全身"), (BustUp, "バストアップ"), (Face, "顔アップ"),
@@ -40,35 +40,20 @@ namespace TsumugiPhoto
 
         public static string FilePath => TsumugiPhotoFiles.Folder + "/TsumugiPhoto_CameraSlots.json";
 
-        // 初期値。身長 1.4m くらいのアバターを、目印の上に置いたときに合わせてある
-        static TsumugiPhotoCameraSlot Initial(string id)
-        {
-            switch (id)
-            {
-                case FullBody: return FromFront(id, 0.72f, 3.3f);
-                case BustUp: return FromFront(id, 1.13f, 1.4f);
-                case Face: return FromFront(id, 1.23f, 0.85f);
-                default: return null;
-            }
-        }
-
-        static TsumugiPhotoCameraSlot FromFront(string id, float height, float distance) => new TsumugiPhotoCameraSlot
-        {
-            id = id,
-            position = new Vector3(0, height, distance),
-            rotation = Quaternion.Euler(0, 180, 0),
-            fieldOfView = DefaultFieldOfView,
-        };
-
         public bool IsSaved(string id) => slots.Any(s => s.id == id);
 
-        public TsumugiPhotoCameraSlot Get(string id) => slots.FirstOrDefault(s => s.id == id) ?? Initial(id);
+        static bool HasInitial(string id) => id == FullBody || id == BustUp || id == Face;
 
-        /// <summary>保存した位置（なければ初期値）にカメラを戻す。どちらもないときは false。</summary>
+        public bool CanRecall(string id) => IsSaved(id) || HasInitial(id);
+
+        /// <summary>
+        /// 保存した位置にカメラを戻す。保存していない全身・バストアップ・顔アップは、今いるアバターの身長に合わせる。
+        /// 空きの自由枠では何もせず false。
+        /// </summary>
         public bool Recall(TsumugiPhotoStudio studio, string id)
         {
-            var slot = Get(id);
-            if (slot == null) return false;
+            if (!CanRecall(id)) return false;
+            var slot = slots.FirstOrDefault(s => s.id == id) ?? TsumugiPhotoBody.Measure(studio).Frame(id);
             studio.SetCamera(slot.position, slot.rotation, slot.fieldOfView);
             return true;
         }

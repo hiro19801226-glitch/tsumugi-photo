@@ -9,6 +9,7 @@ The window is in Japanese only. Japanese labels are quoted below together with t
 ## Features
 - Backgrounds: solid color (any color), white, black, gradient (any two colors), five pastel colors
 - Lighting: front, diagonal, backlight, soft shadow
+- Fit the camera to the height of the avatar on the marker: full body, bust-up, face close-up
 - Save and recall camera positions: full body, bust-up, face close-up, and three free slots
 - Export a PNG at the Game view resolution, with an optional transparent background
 - A marker in the Scene view that shows where to place the avatar (it never appears in photos)
@@ -38,13 +39,18 @@ For a transparent background, tick 「背景を透過する」 before you shoot.
 Photos have the same size as the Game view. Pick a size such as 1920×1080 in the menu at the top left of the Game view (it may say Free Aspect). Use the "+" at the bottom of that menu to add a size.
 
 ### Changing the camera position
+Press 「全身」 (full body), 「バストアップ」 (bust-up) or 「顔アップ」 (face) to move the camera to a position that fits the height of the avatar on the marker. Press it again after you switch avatars or change the avatar's size.
+
+To shoot from a position of your own:
 1. Move around in the Scene view until the avatar looks the way you want
 2. Press 「カメラをSceneビューの視点に合わせる」 (Match the camera to the Scene view)
 3. To keep it, press 「今の位置を保存」 (Save the current position) next to a slot
 
-The initial positions for full body (全身), bust-up (バストアップ) and face (顔アップ) suit an avatar about 1.4 m tall. **With shorter or taller avatars, the face may be out of frame.** Adjust the camera as above and save it.
+Once you save a position to the full body, bust-up or face slot, that slot uses the saved position instead of fitting to the height.
 
-Saved positions are stored in `Assets/TsumugiPhoto_Generated/TsumugiPhoto_CameraSlots.json` and work in every scene of the project. Delete that file to go back to the initial positions.
+Fitting works for a humanoid avatar standing within 1 m of the marker. If none is found, positions for an avatar about 1.4 m tall are used.
+
+Saved positions are stored in `Assets/TsumugiPhoto_Generated/TsumugiPhoto_CameraSlots.json` and work in every scene of the project. Delete that file to make the full body, bust-up and face slots fit to the height again.
 
 ### If your avatar is not at the origin
 Move `TsumugiPhoto_Studio` in the Hierarchy to the avatar. The camera and light move with it.
@@ -61,6 +67,8 @@ Move `TsumugiPhoto_Studio` in the Hierarchy to the avatar. The camera and light 
 - **If shadows do not change with the lighting**: lilToon materials with the Shadow setting turned off show no shading from any direction. Only the brightness changes, so the four presets look almost the same
 - Other objects in the scene (floors, other avatars) also appear in photos. Hide them while you shoot
 - In transparent photos, see-through parts such as lace can look slightly lighter or darker than in photos with a background
+- With tall hats or long ears, the tips may be cut off in the face close-up
+- If the Game view is tall and narrow, the ends of outstretched arms may be cut off in the full-body shot
 - Back up important projects before use
 
 ## Updating
@@ -79,7 +87,7 @@ To uninstall, press 「撮影用オブジェクトをまとめて削除」, save
 Tested on Unity 2022.3.22f1 (Windows 11):
 - With simple shapes: every background, all four lighting presets, saving and recalling camera positions, PNG export, transparency, Undo and removing the studio, in both Linear and Gamma color space
 - The Game view and the PNG match, apart from edge smoothing
-- With one publicly distributed lilToon 2.4.1 avatar: full-body and bust-up photos, transparency, and shooting in Play mode. This avatar has the Shadow setting turned off
+- With one publicly distributed lilToon 2.4.1 avatar: full-body, bust-up and face photos, transparency, and shooting in Play mode. All three slots kept the same framing when the avatar was scaled to 0.7x and 1.3x. This avatar has the Shadow setting turned off
 - With spheres that have the lilToon Shadow setting turned on: the shading changes with each of the four presets
 - Importing over an old version: tested with a mock old version containing a file that was later removed. Importing over it left the old file and caused an error; deleting the folder first fixed it. The scene, photos and saved camera positions did not change
 - Installed together with IroKae v0.4 and Tsumugi Coordinate (つむぎコーデ帳) v0.1 in one project without errors
@@ -88,6 +96,7 @@ Not tested yet:
 - macOS and Windows 10
 - Projects with the VRChat SDK or Modular Avatar, and uploading to VRChat with the studio still in the scene
 - Avatars with the lilToon Shadow setting turned on, and avatars using other shaders such as Poiyomi
+- Fitting the camera to other avatars with different proportions (the automated tests use a simple humanoid made of bones)
 - Scenes with baked lighting (light probes may still affect photos)
 
 ## Terms of use

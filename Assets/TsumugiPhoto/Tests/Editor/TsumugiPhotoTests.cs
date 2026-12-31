@@ -373,7 +373,7 @@ namespace TsumugiPhoto.Tests
         // ---- カメラ ----
 
         [Test]
-        public void 最初の3枠は初期値で使え自由枠は空き()
+        public void 最初の3枠は保存しなくても使え自由枠は空き()
         {
             var studio = TsumugiPhotoStudio.Create();
             var slots = TsumugiPhotoCameraSlots.Load();
