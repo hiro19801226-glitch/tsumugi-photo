@@ -1,0 +1,24 @@
+{
+    "name": "TsumugiPhoto.Tests",
+    "rootNamespace": "TsumugiPhoto.Tests",
+    "references": [
+        "TsumugiPhoto.Editor",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS", "TSUMUGIPHOTO_HAS_TEST_FRAMEWORK"],
+    "versionDefines": [
+        {
+            "name": "com.unity.test-framework",
+            "expression": "1.0.0",
+            "define": "TSUMUGIPHOTO_HAS_TEST_FRAMEWORK"
+        }
+    ],
+    "noEngineReferences": false
+}
