@@ -21,6 +21,7 @@ namespace TsumugiPhoto
         static float s_ambientIntensity;
         static SphericalHarmonicsL2 s_ambientProbe;
         static bool s_fog;
+        static LightProbes s_lightProbes;
 
         static TsumugiPhotoShotScope()
         {
@@ -65,6 +66,10 @@ namespace TsumugiPhoto
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = studio.Ambient.color * studio.Ambient.intensity;
             RenderSettings.fog = false;
+
+            // 光をベイクしたシーンでは、ライトプローブが環境光より優先される。シーンの光の色がアバターに残らないように外す
+            s_lightProbes = LightmapSettings.lightProbes;
+            if (s_lightProbes != null) LightmapSettings.lightProbes = null;
         }
 
         static void End(Camera camera)
@@ -90,6 +95,8 @@ namespace TsumugiPhoto
             RenderSettings.ambientIntensity = s_ambientIntensity;
             RenderSettings.ambientProbe = s_ambientProbe;
             RenderSettings.fog = s_fog;
+            if (s_lightProbes != null) LightmapSettings.lightProbes = s_lightProbes;
+            s_lightProbes = null;
         }
     }
 }

@@ -62,13 +62,14 @@ namespace TsumugiPhoto
             ShadowStrength = shadowStrength;
         }
 
-        // Y=180 が、アバターの正面から当たる光。明るさは、VRChat の標準の Linear のプロジェクトに合わせてある
+        // Y=180 が、アバターの正面から当たる光。明るさは、VRChat の標準の Linear のプロジェクトに合わせてある。
+        // 光の向きを見ずにライトと環境光を足すだけのシェーダー（Quest 用の Toon Lit など）で白く飛ばないように、足した明るさは 1 くらいまでにする
         public static readonly TsumugiPhotoLightPreset Front =
             new TsumugiPhotoLightPreset("正面", new Vector3(15, 180, 0), 0.9f, 0.35f, 0.5f);
         public static readonly TsumugiPhotoLightPreset Diagonal =
             new TsumugiPhotoLightPreset("斜め", new Vector3(35, 135, 0), 0.95f, 0.35f, 0.8f);
         public static readonly TsumugiPhotoLightPreset Back =
-            new TsumugiPhotoLightPreset("逆光", new Vector3(30, 20, 0), 1.2f, 0.6f, 0.8f);
+            new TsumugiPhotoLightPreset("逆光", new Vector3(30, 20, 0), 0.85f, 0.6f, 0.8f);
         public static readonly TsumugiPhotoLightPreset SoftShadow =
             new TsumugiPhotoLightPreset("柔らかい影", new Vector3(45, 205, 0), 0.7f, 0.65f, 0.35f);
 
